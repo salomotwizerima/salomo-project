@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments - TBM E-Pharmacy</title>
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #6366f1; /* Indigo */
+            --secondary-color: #1abc9c; /* Pharmacy Green */
+            --dark-bg: #2c3e50;
+            --light-bg: #f4f7f6;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+            --error-red: #ef4444;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- STICKY HEADER & NAV SECTION --- */
+        .sticky-header-container {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            background: var(--white);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Logo Area */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-section img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .logo-section:hover img {
+            transform: scale(1.05);
+        }
+
+        .logo-text h1 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text h1 span {
+            color: var(--dark-bg);
+        }
+
+        /* Header Search */
+        .header-search {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .search-btn {
+            padding: 8px 18px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #4f46e5;
+        }
+
+        /* Nav Styling */
+        nav {
+            background-color: var(--dark-bg);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 15px 20px;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .logout-btn {
+            background-color: var(--error-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .logout-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* --- MAIN PAYMENT CONTENT --- */
+        .payment-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .payment-card {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--secondary-color);
+        }
+
+        .payment-card h2 {
+            margin-bottom: 30px;
+            color: var(--dark-bg);
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+            background-color: #fcfcfc;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--secondary-color);
+            background-color: #fff;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--secondary-color);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+        }
+
+        .pay-btn:hover {
+            background-color: #16a085;
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 850px) {
+            .header-search { display: none; } /* Hide search on medium screens */
+            .logo-text { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            header { padding: 10px 15px; }
+            nav a { padding: 12px 10px; font-size: 0.75rem; }
+            .payment-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER AND NAVIGATION -->
+    <div class="sticky-header-container">
+        <header>
+            <a href="home.html" class="logo-section">
+                <!-- Ensure salomon.png is in the same folder as this file -->
+                <img src="salomon.png" alt="TBM Logo">
+                <div class="logo-text">
+                    <h1>TBM <span>E-Pharmacy</span></h1>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="header-search">
+                <form id="searchForm" class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search medicines, orders...">
+                    <button type="submit" class="search-btn">Search</button>
+                </form>
+            </div>
+
+            <div class="header-controls">
+                <button class="logout-btn" onclick="location.href='index.html'">Log Out</button>
+            </div>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="home.html">HOME</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="reception.html">RECEPTION</a></li>
+                <li><a href="pharmacy.html">PHARMACY</a></li>
+                <li><a href="consulitation.html">CONSULTATION</a></li>
+                <li><a href="payment.html" style="background-color: var(--secondary-color);">PAYMENT</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- MAIN PAYMENT CONTENT -->
+    <div class="payment-wrapper">
+        <div class="payment-card">
+            <h2>PAYMENTS</h2>
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Andika amazina yose" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Order ID</label>
+                    <input type="text" placeholder="ID y'ibyo uguze" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select required>
+                        <option value="">Hitamo uburyo...</option>
+                        <option value="momo">MTN Mobile Money</option>
+                        <option value="airtel">Airtel Money</option>
+                        <option value="card">Bank Card</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="078... cyangwa 072..." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (RWF)</label>
+                    <input type="number" placeholder="Ingano y'amafaranga" required>
+                </div>
+
+                <button type="submit" class="pay-btn">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 TBM E-PHARMACY. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Search Functionality
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                // Redirecting to pharmacy page with the search term
+                window.location.href = `pharmacy.html?search=${encodeURIComponent(query)}`;
+            }
+        });
+    </script>
+
+</body>
+</html>

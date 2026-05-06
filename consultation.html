@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation - TBM E-Pharmacy</title>
+    <style>
+        /* --- GLOBAL VARIABLES & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #10b981;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-section img {
+            height: 55px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- SEARCH SECTION --- */
+        .header-controls {
+            flex: 1;
+            max-width: 600px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-wrapper {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .search-btn {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-1px);
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logout-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            background: #ef4444;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover { background: #dc2626; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 15px 20px;
+            display: block;
+            transition: 0.3s;
+        }
+
+        nav a:hover { background: rgba(255, 255, 255, 0.15); }
+
+        /* --- MAIN CONTENT --- */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .consultation-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        .consultation-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-bg);
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #059669; }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .logo-text { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .header-container { flex-direction: column; padding: 10px; }
+            .header-controls { width: 100%; }
+            nav ul { flex-wrap: wrap; }
+            nav a { padding: 10px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <!-- Logo Section -->
+            <a href="home.html" class="logo-section">
+                <img src="salomon.png" alt="TBM Logo">
+                <div class="logo-text">
+                    <h1>TBM E-Pharmacy</h1>
+                    <p>Online Pharmacy System</p>
+                </div>
+            </a>
+
+            <!-- Search Section -->
+            <div class="header-controls">
+                <form id="searchForm" class="search-wrapper">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search medicines..." aria-label="Search">
+                    <button type="submit" class="search-btn">🔍 Search</button>
+                </form>
+            </div>
+
+            <!-- Buttons Section -->
+            <div class="header-buttons">
+                <button class="logout-btn" onclick="location.href='index.html'">Log Out</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="reception.html">RECEPTION</a></li>
+            <li><a href="pharmacy.html">PHARMACY</a></li>
+            <li><a href="consultation.html">CONSULTATION</a></li>
+            <li><a href="payment.html">PAYMENT</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <div class="consultation-card">
+            <h2>CONSULTATION</h2>
+            <form action="#">
+                <label for="symptoms"><strong>Describe Symptoms:</strong></label>
+                <textarea id="symptoms" placeholder="How can we help you today?" required></textarea>
+                <button type="submit" class="submit-btn">SUBMIT CONSULTATION</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 TBM E-PHARMACY | Trusted Online Healthcare
+    </footer>
+
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            if (query.trim()) {
+                alert('Searching for: ' + query);
+                // window.location.href = `pharmacy.html?search=${encodeURIComponent(query)}`;
+            }
+        });
+    </script>
+</body>
+</html>

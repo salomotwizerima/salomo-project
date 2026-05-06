@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+    <style>
+       
+        body {
+            background-color: #d9d9d9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+    
+        .product-container {
+            background-color: #635c5c; 
+            width: 500px;
+            padding: 40px;
+            min-height: 500px;
+            color: black;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+    
+        .product-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 2px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+       
+        .add-btn {
+            background-color: #2ebc9f;
+            color: black;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            width: fit-content;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background-color: #26a68c;
+        }
+
+      
+        .item-1 {
+            align-items: flex-start;
+            margin-left: 40px;
+        }
+
+        .item-2 {
+            align-items: flex-start;
+            margin-left: 100px;
+        }
+
+        .item-3 {
+            align-items: flex-start;
+            margin-left: 160px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>PRODUCT</h2>
+    <img src="Syntx AI.jpg" alt="E-PHARMACY">
+
+    <div class="product-container">
+        
+        <div class="product-item item-1">
+            <div class="product-name">Paracetamol</div>
+            <div class="product-price">Price: 1000 RWF</div>
+            <button class="add-btn">add</button>
+        </div>
+
+        <div class="product-item item-2">
+            <div class="product-name">Amoxicillin</div>
+            <div class="product-price">Price: 2500 RWF</div>
+            <button class="add-btn">add</button>
+        </div>
+
+        <div class="product-item item-3">
+            <div class="product-name">Vitamin C</div>
+            <div class="product-price">Price: 1500 RWF</div>
+            <button class="add-btn">add</button>
+        </div>
+
+    </div>
+
+</body>
+</html>
